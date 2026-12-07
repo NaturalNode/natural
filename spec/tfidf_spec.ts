@@ -307,6 +307,29 @@ describe('tfidf', function () {
       expect(tfidf.tfidf('node', 0)).toBe(1 * (1 + Math.log(4.0 / 4.0)))
     })
 
+    it('should keep tokenization and stopwords local to each corpus', function () {
+      const original = new TfIdf()
+      original.addDocument("this isn't node")
+      const score = original.tfidf("isn't", 0)
+      expect(score).toBeGreaterThan(0)
+
+      const custom = new TfIdf()
+      custom.setTokenizer(new TreebankWordTokenizer())
+      custom.setStopwords(['node'])
+      custom.addDocument("this isn't node")
+      expect(custom.tfidf(["n't"], 0)).toBeGreaterThan(0)
+      expect(custom.tfidf('node', 0)).toBe(0)
+
+      expect(original.tfidf("isn't", 0)).toBe(score)
+      for (const corpus of [original, new TfIdf()]) {
+        corpus.addDocument("this isn't node")
+        const last = corpus.documents.length - 1
+        expect(corpus.tfidf(['isn'], last)).toBeGreaterThan(0)
+        expect(corpus.tfidf('node', last)).toBeGreaterThan(0)
+        expect(corpus.tfidf('this', last)).toBe(0)
+      }
+    })
+
     // Test idf.setTokenizer
     it('should allow for specific types of Tokenizers', function () {
       tfidf = new TfIdf()
