@@ -22,10 +22,31 @@ THE SOFTWARE.
 
 'use strict'
 
-import { BayesClassifier } from 'lib/natural'
+import { BayesClassifier, LogisticRegressionClassifier } from 'lib/natural'
 
 describe('classifier', function () {
   describe('addDocument', function () {
+    for (const ClassifierType of [BayesClassifier, LogisticRegressionClassifier]) {
+      for (const text of [undefined, null, false, 0, NaN, true, 42, {}]) {
+        it(`should reject ${String(text)} documents in ${ClassifierType.name} before changing training data`, function () {
+          const classifier = new ClassifierType()
+          classifier.addDocument(['known'], 'existing')
+          const documents = classifier.docs.slice()
+          expect(() => { classifier.addDocument(text as unknown as string, 'new') })
+            .toThrowError(TypeError, 'text must be a string or an array of tokens')
+          expect(classifier.docs).toEqual(documents)
+          expect(classifier.features).toEqual({ known: 1 })
+        })
+      }
+
+      it(`should keep ignoring empty token arrays in ${ClassifierType.name}`, function () {
+        const classifier = new ClassifierType()
+        classifier.addDocument([], 'empty')
+        expect(classifier.docs).toEqual([])
+        expect(classifier.features).toEqual({})
+      })
+    }
+
     it('should ignore an empty document', function () {
       const classifier = new BayesClassifier()
       classifier.addDocument('', 'philosophy')
