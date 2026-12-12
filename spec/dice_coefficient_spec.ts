@@ -34,4 +34,18 @@ describe('dice', function () {
   it('should compare complete texts', function () {
     expect(dice(text1.text, text2.text)).toBe(0.7939374395356337)
   })
+
+  it('should handle two empty strings', function () {
+    expect(dice('', '')).toBe(1)
+  })
+
+  it('should handle two whitespace-only strings', function () {
+    expect(dice(' ', '  ')).toBe(1)
+  })
+
+  it('should handle one empty string', function () {
+    expect(dice('', 'a')).toBe(0)
+    expect(dice('a', '')).toBe(0)
+    expect(dice(' ', 'a')).toBe(0)
+  })
 })
