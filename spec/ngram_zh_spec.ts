@@ -110,6 +110,14 @@ describe('ngrams (zh)', function () {
     ])
   })
 
+  it('should pad a sequence shorter than n with start and end symbols', function () {
+    expect(NGramsZH.ngrams('中', 3, '[start]', '[end]')).toEqual([
+      ['[start]', '[start]', '中'],
+      ['[start]', '中', '[end]'],
+      ['中', '[end]', '[end]']
+    ])
+  })
+
   it('should 4-gram a string with start and end symbols', function () {
     expect(NGramsZH.ngrams('中文测试', 4, '[start]', '[end]')).toEqual([
       ['[start]', '[start]', '[start]', '中'],

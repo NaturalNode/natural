@@ -122,6 +122,30 @@ describe('ngrams', function () {
     ])
   })
 
+  it('should pad a sequence shorter than n with start and end symbols', function () {
+    expect(NGrams.ngrams(['hello'], 3, '[start]', '[end]')).toEqual([
+      ['[start]', '[start]', 'hello'],
+      ['[start]', 'hello', '[end]'],
+      ['hello', '[end]', '[end]']
+    ])
+    expect(NGrams.ngrams(['hello', 'world'], 4, '[start]', '[end]')).toEqual([
+      ['[start]', '[start]', '[start]', 'hello'],
+      ['[start]', '[start]', 'hello', 'world'],
+      ['[start]', 'hello', 'world', '[end]'],
+      ['hello', 'world', '[end]', '[end]'],
+      ['world', '[end]', '[end]', '[end]']
+    ])
+  })
+
+  it('should pad a sequence shorter than n with only one symbol', function () {
+    expect(NGrams.ngrams(['hello'], 3, '[start]')).toEqual([
+      ['[start]', '[start]', 'hello']
+    ])
+    expect(NGrams.ngrams(['hello'], 3, null, '[end]')).toEqual([
+      ['hello', '[end]', '[end]']
+    ])
+  })
+
   it('should use french tokenizer', function () {
     const t = new AggressiveTokenizerFr()
     NGrams.setTokenizer(t)
