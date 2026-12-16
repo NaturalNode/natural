@@ -47,6 +47,9 @@ describe('aggressive_tokenizer (hi)', function () {
     const expectedArray = ['स्वतंत्रता', 'दिवस', 'की', 'हार्दिक', 'शुभकामनाएं', 'congrats', 'mukesh']
     expect(tokenizer.tokenize(string)).toEqual(expectedArray)
   })
+  it('should separate words across danda marks without spaces', function () {
+    expect(tokenizer.tokenize('एक।दो॥तीन।')).toEqual(['एक', 'दो', 'तीन'])
+  })
   it('should swallow dirgh viram(stop) symbols', function () {
     const string = 'राजा बाजीराव ॥ '
     const expectedArray = ['राजा', 'बाजीराव']
