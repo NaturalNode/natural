@@ -58,6 +58,17 @@ const stringsToCompare = [{
 }]
 
 describe('The Hamming distance function compares strings of equal length', function () {
+  it('should reject unequal lengths after lowercasing in either order', function () {
+    // U+0130 lowercases to i followed by a combining dot above.
+    expect(hammingDistance('\u0130', 'i', true)).toBe(-1)
+    expect(hammingDistance('i', '\u0130', true)).toBe(-1)
+  })
+
+  it('should compare equal lowercase forms even when input lengths differ', function () {
+    expect(hammingDistance('\u0130', 'i\u0307', true)).toBe(0)
+    expect(hammingDistance('i\u0307', '\u0130', true)).toBe(0)
+  })
+
   stringsToCompare.forEach(function (record, index) {
     it(`should calculate the difference between two strings correctly ${index}`, function () {
       expect(hammingDistance(record.string1, record.string2, record.ignoreCase)).toEqual(record.expected)
