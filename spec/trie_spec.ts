@@ -201,6 +201,7 @@ describe('trie', function () {
       const value = 'a'.repeat(50000)
       trie.addString(value)
       expect(trie.contains(value)).toBe(true)
+      expect(trie.getSize()).toBe(value.length + 1)
     })
 
     it('should preserve shared prefix results and order', function () {
