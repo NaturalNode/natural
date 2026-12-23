@@ -45,6 +45,19 @@ describe('DamerauLevenshtein', function () {
     })
   })
 
+  it('should keep both characters when the match starts with a transposition', function () {
+    for (const restricted of [false, true]) {
+      const options = { restricted, deletion_cost: 2, insertion_cost: 2 }
+      for (const prefix of ['', 'xyz']) {
+        expect(DamerauLevenshteinDistanceSearch('abc', prefix + 'bac', options)).toEqual({
+          substring: 'bac',
+          distance: 1,
+          offset: prefix.length
+        })
+      }
+    }
+  })
+
   it('should combine search with Damerau', function () {
     const source = 'The RainCoat BookStore'
     const target = 'All the best books are here at the Rain Coats Book Store'
