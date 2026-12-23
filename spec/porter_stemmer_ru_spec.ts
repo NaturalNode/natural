@@ -57,6 +57,33 @@ describe('porter_stemmer (ru)', function () {
     for (let i = 0; i < test.length; i++) {
       expect(stemmer.stem(test[i])).toBe(testResult[i])
     }
+  })
+
+  // Expected stems come from Snowball: https://snowballstem.org/algorithms/russian/stemmer.html
+  const expectStems = (stems: Record<string, string>): void => {
+    for (const word of Object.keys(stems)) {
+      expect(stemmer.stem(word)).withContext(word).toBe(stems[word])
+    }
+  }
+
+  it('should undouble нн only at the end of the word', function () {
+    expectStems({ одиннадцатой: 'одиннадцат', мошенник: 'мошенник', бездонностью: 'бездон' })
+  })
+
+  it('should remove ост and ость when the suffix is in R2', function () {
+    expectStems({ ведомости: 'ведом', опасностей: 'опасн', девяносто: 'девян' })
+  })
+
+  it('should remove в, вши and вшись after а or я, and keep the а or я', function () {
+    expectStems({ зажав: 'зажа', догадавшись: 'догада' })
+  })
+
+  it('should remove уют', function () {
+    expectStems({ интересуются: 'интерес', арестуют: 'арест' })
+  })
+
+  it('should remove a suffix that is everything after the first vowel', function () {
+    expectStems({ весь: 'ве', внося: 'вно' })
   })/*,
   it('should tokenize and stem attached', function() {
     stemmer.attach();
