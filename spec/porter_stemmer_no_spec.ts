@@ -123,6 +123,12 @@ describe('porter_stemmer (no)', function () {
     expect(ko.length).toBe(0)
   })
 
+  it('should find R1 in words with an accented letter', function () {
+    expect(stemmer.stem('idéer')).toBe('idé')
+    expect(stemmer.stem('idéene')).toBe('idé')
+    expect(stemmer.stem('komitéen')).toBe('komité')
+  })
+
   it('should perform complete stemming', function () {
     /*
     expect(stemmer.step1a('forenkla')).toBe('forenkl')

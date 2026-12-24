@@ -31,6 +31,13 @@ describe('porter_stemmer_sv', function () {
     expect(res).toEqual(stemmedWords)
   })
 
+  it('Finds R1 in words with an accented letter', function () {
+    expect(stemmer.stem('idéer')).toBe('idé')
+    expect(stemmer.stem('idéerna')).toBe('idé')
+    expect(stemmer.stem('européer')).toBe('europé')
+    expect(stemmer.stem('kommittén')).toBe('kommittén')
+  })
+
   /*
   it('should tokenize and stem attached', function() {
     stemmer.attach();
