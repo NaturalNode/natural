@@ -68,6 +68,10 @@ describe('porter_stemmer (fr)', function () {
     expect(stemmer.stem('trouverions')).toBe('trouv')
     expect(stemmer.stem('voyiez')).toBe('voi')
     expect(stemmer.stem('publicité')).toBe('publiqu')
+    expect(stemmer.stem('productivité')).toBe('product')
+    expect(stemmer.stem('collectivités')).toBe('collect')
+    expect(stemmer.stem('relativité')).toBe('relat')
+    expect(stemmer.stem('captivité')).toBe('captiv')
     expect(stemmer.stem('pitoyable')).toBe('pitoi')
   })
 
