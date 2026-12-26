@@ -77,6 +77,33 @@ describe('classifier', function () {
     })
   })
 
+  describe('removeDocument', function () {
+    it('keeps shared tokens available for training after removing repeated occurrences', function () {
+      const classifier = new BayesClassifier()
+      classifier.addDocument(['blue'], 'B')
+      classifier.addDocument(['red'], 'A')
+      classifier.addDocument(['red', 'red', 'green'], 'B')
+
+      classifier.removeDocument(['red', 'red', 'green'], 'B')
+
+      expect(classifier.features).toEqual({ blue: 1, red: 1 })
+      classifier.train()
+      expect(classifier.classify(['red'])).toBe('A')
+    })
+
+    it('updates counts using the tokens of the last matching document', function () {
+      const classifier = new BayesClassifier()
+      classifier.addDocument(['red blue'], 'A')
+      const first = classifier.docs[0]
+      classifier.addDocument(['red', 'blue'], 'A')
+
+      classifier.removeDocument(['red blue'], 'A')
+
+      expect(classifier.docs).toEqual([first])
+      expect(classifier.features).toEqual({ 'red blue': 1 })
+    })
+  })
+
   describe('Classifier - part 2', function () {
     let classifier: BayesClassifier
     beforeEach(function () {
