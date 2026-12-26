@@ -120,6 +120,12 @@ describe('normalizer', function () {
       expect(JSON.stringify(normalizer("I'D"))).toBe(JSON.stringify(['I', 'would']))
     })
 
+    it('should normalize a long text passed as a single string', function () {
+      const result = normalizer("don't " + 'word '.repeat(200000))
+      expect(result.length).toBe(200003)
+      expect(result.slice(0, 3)).toEqual(['do', 'not', 'word'])
+    })
+
     it('should simply tokenize a string that does not match a rule', function () {
       expect(JSON.stringify(normalizer(['Has', 'not']))).toBe(JSON.stringify(['Has', 'not']))
       expect(JSON.stringify(normalizer(['HAs', 'not']))).toBe(JSON.stringify(['HAs', 'not']))
