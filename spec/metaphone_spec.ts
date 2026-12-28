@@ -255,4 +255,17 @@ describe('metaphone', function () {
   it('should not truncate to length specified if code does not exceed', function () {
     expect(metaphone.process('phonetics', 8)).toBe('FNTKS')
   })
+
+  it('should not change a token that does not contain the letter of a transform', function () {
+    expect(metaphone.cTransform(' ab ')).toBe('ab')
+    expect(metaphone.dTransform('ab')).toBe('ab')
+    expect(metaphone.dropG('ab')).toBe('ab')
+    expect(metaphone.transformG('ab')).toBe('ab')
+    expect(metaphone.dropH('ab')).toBe('ab')
+    expect(metaphone.transformS('ab')).toBe('ab')
+    expect(metaphone.transformT('ab')).toBe('ab')
+    expect(metaphone.dropW('ab')).toBe('ab')
+    expect(metaphone.transformX('ab')).toBe('ab')
+    expect(metaphone.dropY('ab')).toBe('ab')
+  })
 })
