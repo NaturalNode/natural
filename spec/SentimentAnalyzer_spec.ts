@@ -202,6 +202,11 @@ function detStemmer (st: string): Stemmer | undefined {
 }
 
 describe('The sentiment analyzer analyzes the sentiment of sentences in multiple languages using different types of vocabularies', function () {
+  it('returns a neutral score for an empty token list', function () {
+    const analyzer = new Analyzer('English', undefined, 'afinn')
+    expect(analyzer.getSentiment([])).toEqual(0)
+  })
+
   testConfigurations.forEach((config, index) => {
     it('Should analyze a set of sentences with each configuration ' +
       '(' + config.language + ', ' + config.vocabularyType + ', ' + (config.stemmer ?? 'without stemmer') + ')', function () {
