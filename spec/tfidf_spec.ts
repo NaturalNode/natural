@@ -25,7 +25,7 @@ THE SOFTWARE.
 import * as fs from 'fs'
 import * as os from 'os'
 import * as path from 'path'
-import { TfIdf, TreebankWordTokenizer, stopwords } from 'lib/natural'
+import { TfIdf, TreebankWordTokenizer, WordTokenizer, stopwords } from 'lib/natural'
 import type { TfIdfTerm } from 'lib/natural'
 
 let tfidf: TfIdf
@@ -328,11 +328,28 @@ describe('tfidf', function () {
 
       tfidf.addDocument('this document isn\'t about node.', 0)
       tfidf.setTokenizer(tokenizer)
-      tfidf.addDocument('this doc isn\'t about node.', 1)
+      try {
+        tfidf.addDocument('this doc isn\'t about node.', 1)
+        expect(tfidf.tfidf('isn', 0)).toBe(1 * (1 + Math.log(2 / 2)))
+        expect(tfidf.tfidf('n\'t', 1)).toBe(1 * (1 + Math.log(2 / 2)))
+        expect(tfidf.tfidf('isn', 1)).toBe(0)
+      } finally {
+        tfidf.setTokenizer(new WordTokenizer())
+      }
+    })
 
-      expect(tfidf.tfidf('isn', 0)).toBe(1 * (1 + Math.log(2 / 2)))
-      expect(tfidf.tfidf('n\'t', 1)).toBe(1 * (1 + Math.log(2 / 2)))
-      expect(tfidf.tfidf('isn', 1)).toBe(0)
+    it('should tokenize a query once for the entire corpus', function () {
+      tfidf = new TfIdf()
+      const tokenize = spyOn(WordTokenizer.prototype, 'tokenize').and.callThrough()
+
+      expect(tfidf.tfidfs('Blue')).toEqual([])
+      expect(tokenize).not.toHaveBeenCalled()
+      tfidf.addDocument(['blue', 'blue'])
+      tfidf.addDocument(['green'])
+      const expected = tfidf.tfidfs(['blue', 'blue'])
+      expect(tokenize).not.toHaveBeenCalled()
+      expect(tfidf.tfidfs('Blue BLUE')).toEqual(expected)
+      expect(tokenize).toHaveBeenCalledOnceWith('blue blue')
     })
 
     it('should require a valid tokenizer when using setTokenizer', function () {
