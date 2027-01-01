@@ -23,12 +23,26 @@ THE SOFTWARE.
 'use strict'
 
 import {
+  DamerauLevenshteinDistanceSearch,
   LevenshteinDistance as levenshteinDistance,
   LevenshteinDistanceSearch as levenshteinDistanceSearch
 } from 'lib/natural/distance/levenshtein_distance'
 
 describe('levenshtein_distance', function () {
   describe('options.search = true', function () {
+    it('should find an interior match when its cost exceeds the combined lengths', function () {
+      const costs = { substitution_cost: 9, deletion_cost: 12, insertion_cost: 12 }
+      expect(levenshteinDistanceSearch('cat', 'xcuty', costs))
+        .toEqual({ substring: 'cut', distance: 9, offset: 1 })
+      expect(DamerauLevenshteinDistanceSearch('cat', 'xcuty', costs))
+        .toEqual({ substring: 'cut', distance: 9, offset: 1 })
+    })
+
+    it('should consider deleting the entire query with high edit costs', function () {
+      expect(levenshteinDistanceSearch('ab', 'x', { deletion_cost: 3, substitution_cost: 6 }))
+        .toEqual({ substring: '', distance: 6, offset: 0 })
+    })
+
     it('should find cheapest substring', function () {
       expect(levenshteinDistanceSearch('kitten', 'sitting'))
         .toEqual({ substring: 'sittin', distance: 2, offset: 0 })
