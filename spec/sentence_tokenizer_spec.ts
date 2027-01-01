@@ -273,6 +273,21 @@ describe('sentence_tokenizer abbreviations that end other words', function () {
       it: 'should still treat a standalone "St." as an abbreviation',
       input: 'He lives on Main St. Nobody knows it.',
       output: ['He lives on Main St. Nobody knows it.']
+    },
+    {
+      it: 'should split Hindi text on the danda',
+      input: 'मैं घर गया। वह आया। तुम कौन हो?',
+      output: ['मैं घर गया।', 'वह आया।', 'तुम कौन हो?']
+    },
+    {
+      it: 'should split on the double danda and on a danda that has no space after it',
+      input: 'सत्यमेव जयते॥ यह सच है।अब चलो।',
+      output: ['सत्यमेव जयते॥', 'यह सच है।', 'अब चलो।']
+    },
+    {
+      it: 'should split Urdu text on the Urdu full stop and question mark',
+      input: 'میں گھر گیا۔ تم کون ہو؟ وہ آیا۔',
+      output: ['میں گھر گیا۔', 'تم کون ہو؟', 'وہ آیا۔']
     }
   ]
 
